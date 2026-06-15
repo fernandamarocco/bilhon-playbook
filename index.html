@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook do Closer · Motor de Receita Permanente · Bilhon OS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --black-2: #111111;
+    --black-3: #1a1a1a;
+    --black-4: #222222;
+    --border: #2a2a2a;
+    --border-light: #333333;
+    --gold: #C9A84C;
+    --gold-dim: #8a6e2f;
+    --white: #f0ede8;
+    --white-dim: #9a9590;
+    --white-faint: #4a4845;
+    --red: #c0392b;
+    --green: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+  .site-header { padding: 28px 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(12px); z-index: 100; }
+  .logo { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; }
+  .header-tag { font-size: 11px; letter-spacing: 0.15em; color: var(--white-faint); text-transform: uppercase; }
+
+  .hero { padding: 100px 48px 80px; max-width: 900px; border-bottom: 1px solid var(--border); }
+  .hero-eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 32px; }
+  .hero h1 { font-size: clamp(42px, 6vw, 72px); font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; color: var(--white); margin-bottom: 24px; }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub { font-size: 17px; color: var(--white-dim); max-width: 560px; line-height: 1.6; margin-bottom: 40px; }
+  .hero-stats { display: flex; gap: 48px; padding-top: 40px; border-top: 1px solid var(--border); }
+  .stat-item .stat-number { font-size: 28px; font-weight: 700; color: var(--white); display: block; }
+  .stat-item .stat-label { font-size: 11px; color: var(--white-faint); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .lei-mestra { margin: 0; padding: 64px 48px; background: var(--black-2); border-bottom: 1px solid var(--border); }
+  .lei-mestra-inner { max-width: 800px; }
+  .section-tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 24px; display: block; }
+  .lei-quote { font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.3; color: var(--white); border-left: 3px solid var(--gold); padding-left: 28px; margin-bottom: 24px; }
+  .lei-body { font-size: 15px; color: var(--white-dim); line-height: 1.8; }
+  .lei-body strong { color: var(--white); font-weight: 600; }
+
+  .section-title { font-size: 11px; font-family: 'Space Mono', monospace; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 40px; }
+
+  .oferta-section { padding: 64px 48px; border-bottom: 1px solid var(--border); max-width: 1100px; }
+  .oferta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); }
+  .oferta-card { background: var(--black-2); padding: 36px; }
+  .oferta-card h3 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-faint); margin-bottom: 16px; }
+  .oferta-card p { font-size: 15px; color: var(--white-dim); line-height: 1.7; }
+  .oferta-card .price { font-size: 42px; font-weight: 900; color: var(--white); letter-spacing: -0.02em; margin-bottom: 8px; }
+  .clausula-box { background: var(--black-3); border: 1px solid var(--gold-dim); padding: 28px 36px; margin-top: 2px; grid-column: 1 / -1; }
+  .clausula-box .clausula-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+  .clausula-box p { font-size: 15px; color: var(--white-dim); line-height: 1.7; }
+  .clausula-box strong { color: var(--white); }
+  .clausula-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .compare-wrong { background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.3); padding: 16px 20px; border-radius: 2px; }
+  .compare-right { background: rgba(39,174,96,0.1); border: 1px solid rgba(39,174,96,0.3); padding: 16px 20px; border-radius: 2px; }
+  .compare-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+  .compare-wrong .compare-label { color: var(--red); }
+  .compare-right .compare-label { color: var(--green); }
+  .compare-wrong p, .compare-right p { font-size: 13px; line-height: 1.5; }
+
+  .mentalidade-section { padding: 64px 48px; background: var(--black-2); border-bottom: 1px solid var(--border); }
+  .crencas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); margin-top: 32px; }
+  .crenca-card { background: var(--black-2); padding: 28px; }
+  .crenca-pensamento { font-size: 13px; color: var(--white-faint); font-style: italic; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .crenca-quebra { font-size: 14px; color: var(--white-dim); line-height: 1.6; }
+  .crenca-quebra strong { color: var(--gold); }
+  .ritual-box { margin-top: 40px; border: 1px solid var(--border-light); padding: 32px; background: var(--black-3); }
+  .ritual-box h3 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-faint); margin-bottom: 20px; }
+  .ritual-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .ritual-steps li { display: flex; gap: 16px; align-items: flex-start; }
+  .ritual-num { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--gold); min-width: 20px; padding-top: 2px; }
+  .ritual-steps li span:last-child { font-size: 14px; color: var(--white-dim); line-height: 1.6; }
+
+  .fases-section { padding: 64px 48px; border-bottom: 1px solid var(--border); }
+  .fases-header { margin-bottom: 48px; }
+  .fases-header p { font-size: 14px; color: var(--white-faint); margin-top: 8px; letter-spacing: 0.05em; }
+  .fase { display: grid; grid-template-columns: 80px 1fr; gap: 0; border-top: 1px solid var(--border); }
+  .fase:last-child { border-bottom: 1px solid var(--border); }
+  .fase-num { padding: 36px 24px 36px 0; border-right: 1px solid var(--border); }
+  .fase-num span { font-family: 'Space Mono', monospace; font-size: 28px; font-weight: 700; color: var(--black-4); line-height: 1; }
+  .fase:hover .fase-num span { color: var(--gold); transition: color 0.2s; }
+  .fase-content { padding: 36px 0 36px 36px; }
+  .fase-tag { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--white-faint); margin-bottom: 8px; }
+  .fase-content h3 { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 16px; letter-spacing: -0.01em; }
+  .fase-content p { font-size: 14px; color: var(--white-dim); line-height: 1.7; margin-bottom: 16px; }
+  .fase-content p:last-child { margin-bottom: 0; }
+  .fase-destaque { background: var(--black-3); border-left: 2px solid var(--gold); padding: 16px 20px; margin: 16px 0; font-size: 13px; color: var(--white-dim); line-height: 1.6; font-style: italic; }
+  .fase-alerta { background: rgba(192,57,43,0.08); border-left: 2px solid var(--red); padding: 14px 20px; margin: 16px 0; font-size: 13px; color: var(--white-dim); line-height: 1.5; }
+  .spin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); margin-top: 16px; }
+  .spin-card { background: var(--black-2); padding: 20px; }
+  .spin-letter { font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .spin-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white-faint); margin-bottom: 12px; }
+  .spin-questions { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .spin-questions li { font-size: 13px; color: var(--white-dim); line-height: 1.5; padding-left: 12px; border-left: 1px solid var(--border-light); }
+
+  /* BIBLIOTECA DE OBJEÇÕES */
+  .objecoes-section { padding: 64px 48px; background: var(--black-2); border-bottom: 1px solid var(--border); }
+  .biblioteca-intro { font-size: 14px; color: var(--white-faint); margin-bottom: 8px; }
+  .regra-ouro-obj { background: var(--black-3); border-left: 3px solid var(--gold); padding: 16px 24px; margin-bottom: 40px; font-size: 15px; color: var(--white-dim); line-height: 1.6; }
+  .regra-ouro-obj strong { color: var(--white); }
+
+  .biblioteca-controles { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; align-items: center; }
+  .busca-input { flex: 1; min-width: 280px; background: var(--black-3); border: 1px solid var(--border-light); color: var(--white); padding: 14px 20px; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; }
+  .busca-input::placeholder { color: var(--white-faint); }
+  .busca-input:focus { border-color: var(--gold); }
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filtro-btn { padding: 8px 16px; border: 1px solid var(--border-light); background: transparent; color: var(--white-faint); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+  .filtro-btn:hover { border-color: var(--gold); color: var(--white); }
+  .filtro-btn.active { background: var(--gold); border-color: var(--gold); color: var(--black); font-weight: 600; }
+
+  .biblioteca-stats { font-size: 12px; color: var(--white-faint); margin-bottom: 24px; font-family: 'Space Mono', monospace; }
+  .biblioteca-stats span { color: var(--gold); }
+
+  .objecao-card { border-top: 1px solid var(--border); }
+  .objecao-card:last-child { border-bottom: 1px solid var(--border); }
+  .objecao-header { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 16px; padding: 24px 0; cursor: pointer; user-select: none; }
+  .objecao-header:hover .objecao-trigger { color: var(--gold); }
+  .objecao-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .categoria-badge { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--border-light); color: var(--white-faint); }
+  .dif-badge { font-size: 9px; letter-spacing: 0.1em; padding: 3px 8px; font-weight: 600; }
+  .dif-media { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .dif-alta { background: rgba(192,57,43,0.15); color: #e05c4a; border: 1px solid rgba(192,57,43,0.3); }
+  .dif-baixa { background: rgba(39,174,96,0.15); color: #4aae72; border: 1px solid rgba(39,174,96,0.3); }
+  .objecao-trigger { font-size: 16px; font-weight: 600; color: var(--white); transition: color 0.15s; }
+  .objecao-trigger::before { content: '"'; color: var(--white-faint); }
+  .objecao-trigger::after { content: '"'; color: var(--white-faint); }
+  .expand-icon { font-size: 18px; color: var(--white-faint); transition: transform 0.2s; flex-shrink: 0; margin-top: 4px; }
+  .objecao-card.open .expand-icon { transform: rotate(45deg); color: var(--gold); }
+
+  .objecao-body { display: none; padding-bottom: 28px; }
+  .objecao-card.open .objecao-body { display: block; }
+  .abordagem { margin-bottom: 20px; padding: 20px 24px; background: var(--black-3); border-left: 2px solid var(--border-light); }
+  .abordagem:last-child { margin-bottom: 0; }
+  .abordagem-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
+  .abordagem p { font-size: 14px; color: var(--white-dim); line-height: 1.7; }
+  .abordagem p strong { color: var(--white); }
+  .abordagem p em { color: var(--gold); font-style: italic; }
+  .clausula-tip { margin-top: 10px; font-size: 12px; color: var(--gold); font-style: italic; }
+  .nenhum-resultado { text-align: center; padding: 64px 0; color: var(--white-faint); font-size: 14px; display: none; }
+
+  /* FRASES */
+  .frases-section { padding: 64px 48px; border-bottom: 1px solid var(--border); }
+  .frases-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: var(--border); margin-top: 32px; }
+  .frase-card { background: var(--black-2); padding: 28px; }
+  .frase-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+  .frase-texto { font-size: 15px; color: var(--white); line-height: 1.5; font-style: italic; }
+
+  /* CHECKLIST */
+  .checklist-section { padding: 64px 48px; background: var(--black-2); border-bottom: 1px solid var(--border); }
+  .checklist-grupos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: var(--border); margin-top: 32px; }
+  .checklist-grupo { background: var(--black-2); padding: 28px; }
+  .checklist-grupo h4 { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-faint); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .checklist-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .check-box { width: 16px; height: 16px; border: 1px solid var(--border-light); flex-shrink: 0; margin-top: 2px; }
+  .check-text { font-size: 13px; color: var(--white-dim); line-height: 1.5; }
+  .check-text strong { color: var(--white); font-weight: 600; }
+
+  /* SCORECARD */
+  .scorecard-section { padding: 64px 48px; border-bottom: 1px solid var(--border); }
+  .scorecard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border); margin-top: 32px; }
+  .score-card { background: var(--black-2); padding: 32px 24px; text-align: center; }
+  .score-metric { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .score-label { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .score-desc { font-size: 12px; color: var(--white-faint); line-height: 1.4; }
+
+  /* REGRAS DE OURO */
+  .regras-section { padding: 64px 48px; background: var(--black-2); border-bottom: 1px solid var(--border); }
+  .regras-lista { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
+  .regra-item { display: grid; grid-template-columns: 60px 1fr; gap: 0; border-top: 1px solid var(--border); padding: 24px 0; }
+  .regra-item:last-child { border-bottom: 1px solid var(--border); }
+  .regra-num { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--white-faint); padding-top: 2px; }
+  .regra-texto { font-size: 16px; color: var(--white); line-height: 1.5; }
+  .regra-texto em { color: var(--gold); font-style: normal; font-weight: 600; }
+
+  .site-footer { padding: 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: var(--white-faint); text-transform: uppercase; }
+  .footer-tag { font-size: 11px; color: var(--white-faint); }
+
+  @media (max-width: 768px) {
+    .site-header { padding: 20px 24px; }
+    .hero { padding: 60px 24px 48px; }
+    .hero-stats { flex-direction: column; gap: 24px; }
+    .oferta-grid, .clausula-compare, .crencas-grid, .spin-grid, .frases-grid, .checklist-grupos { grid-template-columns: 1fr; }
+    .scorecard-grid { grid-template-columns: 1fr 1fr; }
+    .lei-mestra, .oferta-section, .mentalidade-section, .fases-section, .objecoes-section, .frases-section, .checklist-section, .scorecard-section, .regras-section { padding: 48px 24px; }
+    .fase { grid-template-columns: 50px 1fr; }
+    .fase-content { padding-left: 20px; }
+    .site-footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .biblioteca-controles { flex-direction: column; }
+    .busca-input { min-width: unset; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">BILHON · OS</div>
+  <div class="header-tag">Playbook do Closer · v1</div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Motor de Receita Permanente · High-Ticket</div>
+  <h1>PLAYBOOK<br>DO <span>CLOSER</span></h1>
+  <p class="hero-sub">Como fechar R$ 250k na mesma call — com previsibilidade, de forma ensinável e replicável. Baseado na operação que gerou R$ 360M em 12 anos.</p>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-number">R$ 250k</span><span class="stat-label">Ticket da oferta</span></div>
+    <div class="stat-item"><span class="stat-number">9 fases</span><span class="stat-label">A ordem é o mecanismo</span></div>
+    <div class="stat-item"><span class="stat-number">88%</span><span class="stat-label">Conversão sim → pago</span></div>
+    <div class="stat-item"><span class="stat-number">90 min</span><span class="stat-label">Duração da call</span></div>
+  </div>
+</section>
+
+<section class="lei-mestra">
+  <div class="lei-mestra-inner">
+    <span class="section-tag">00 · Lei Mestra</span>
+    <div class="lei-quote">O closer da Bilhon não vende um produto. Ele instala uma crença.</div>
+    <p class="lei-body">A crença de que o problema do founder não é falta de esforço — é falta de infraestrutura. E que <strong>R$ 250k pelo Motor que gerou R$ 360M é a decisão mais barata</strong> que ele vai tomar esse ano. Quando o closer entende isso, o preço para de ser o problema. <strong>Valor antes de preço. Sempre. 30–40 minutos de construção antes de mencionar qualquer número.</strong></p>
+  </div>
+</section>
+
+<section class="oferta-section">
+  <div class="section-title">01 · A Oferta — Entenda Antes de Vender</div>
+  <div class="oferta-grid">
+    <div class="oferta-card">
+      <h3>O que é</h3>
+      <p>Implementação de <strong>UMA frente</strong> da Flywheel Bilhon dentro do negócio do cliente. 3 meses de implementação + suporte com o squad sênior. Depois: o Motor roda sozinho, sem a Bilhon.</p>
+    </div>
+    <div class="oferta-card">
+      <h3>O preço</h3>
+      <div class="price">R$ 250k</div>
+      <p>Com uma cláusula que muda tudo — veja abaixo.</p>
+    </div>
+    <div class="clausula-box">
+      <span class="clausula-label">⚡ A Cláusula — Seu Maior Argumento</span>
+      <p>Se a implementação <strong>não gerar R$ 100k de lucro extra</strong> para o cliente — ele paga apenas <strong>R$ 50k</strong>. Os outros R$ 200k só são cobrados <strong>depois que esse caixa novo existir</strong>. Na prática: o risco financeiro real para o cliente é R$ 50k. A Bilhon só recebe o valor integral depois que o cliente já ganhou.</p>
+      <div class="clausula-compare">
+        <div class="compare-wrong"><div class="compare-label">✗ Errado</div><p>"Se não funcionar você paga menos."</p></div>
+        <div class="compare-right"><div class="compare-label">✓ Certo</div><p>"A Bilhon só recebe o valor integral depois que você já gerou o lucro extra. O risco financeiro é nosso, não seu."</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mentalidade-section">
+  <div class="section-title">02 · Mentalidade — Antes da Técnica</div>
+  <p style="font-size:15px;color:var(--white-dim);max-width:640px;">O closer que fecha high-ticket não convence — ele constata. Entra na call como quem já sabe o final. Calmo. Curioso. Sem apego ao resultado. A técnica não salva quem entra inseguro.</p>
+  <div class="crencas-grid">
+    <div class="crenca-card">
+      <div class="crenca-pensamento">"R$ 250k é muito dinheiro"</div>
+      <div class="crenca-quebra">Para quem fatura R$ 100k/mês, R$ 250k é <strong>2,5 meses de faturamento</strong>. Se o Motor entregar R$ 100k de lucro extra, o ROI é imediato. E o risco real é R$ 50k.</div>
+    </div>
+    <div class="crenca-card">
+      <div class="crenca-pensamento">"E se ele não puder pagar?"</div>
+      <div class="crenca-quebra">A cláusula resolve. <strong>O risco real do cliente é R$ 50k</strong> — não R$ 250k. Apresente assim e a conversa muda.</div>
+    </div>
+    <div class="crenca-card">
+      <div class="crenca-pensamento">"E se ele não fechar hoje?"</div>
+      <div class="crenca-quebra"><strong>Sim que dorme vira não.</strong> Se saiu da call sem fechar, a chance cai 80%. O dinheiro precisa entrar antes de ele sair da call.</div>
+    </div>
+    <div class="crenca-card">
+      <div class="crenca-pensamento">"Não quero parecer insistente"</div>
+      <div class="crenca-quebra">Insistente é empurrar produto ruim. Você está oferecendo <strong>infraestrutura que gerou R$ 360M</strong>. A firmeza aqui é cuidado, não pressão.</div>
+    </div>
+  </div>
+  <div class="ritual-box">
+    <h3>Ritual de pré-call — obrigatório</h3>
+    <ul class="ritual-steps">
+      <li><span class="ritual-num">01</span><span>Leia o formulário completo — nome, negócio, faturamento declarado, maior dor</span></li>
+      <li><span class="ritual-num">02</span><span>Pesquise o Instagram/site dele — 3 minutos. Mostre que você sabe quem ele é</span></li>
+      <li><span class="ritual-num">03</span><span>Identifique qual frente da Flywheel faz mais sentido para o perfil dele</span></li>
+      <li><span class="ritual-num">04</span><span>Entre presumindo que ele vai fechar — visualize o "sim" antes de abrir a câmera</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fases-section">
+  <div class="fases-header">
+    <div class="section-title">03 · As 9 Fases da Call</div>
+    <p>A ordem é o mecanismo · não inverta · não pule</p>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>01</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">Antes de abrir a câmera</div>
+      <h3>Pré-Call</h3>
+      <p>Confirme que leu o formulário, pesquisou o negócio e identificou a frente da Flywheel. Só abra a câmera quando estiver calmo e convicto. A técnica não salva quem entra inseguro.</p>
+      <div class="fase-destaque">Você acredita antes do cliente acreditar.</div>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>02</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">0–5 min</div>
+      <h3>Rapport & Quebra-Gelo</h3>
+      <p>Instale permissão antes de pedir qualquer coisa. Conexão genuína, não interrogatório. Cumprimento pelo nome, energia alta mas não forçada. Comente algo sobre o negócio dele — mostra que você pesquisou. Só avance quando ele relaxar.</p>
+      <div class="fase-alerta">NUNCA entre direto no diagnóstico sem rapport. Cliente tenso não compra.</div>
+      <div class="fase-destaque">Exemplo: "[Nome], vi que você atua com [segmento] — já faz quanto tempo nisso? Como está sendo esse mercado em 2026?"</div>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>03</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">5–20 min</div>
+      <h3>Diagnóstico — SPIN</h3>
+      <p>Mapeie a situação, encontre o problema e agite a implicação. Fale com quem paga. Mire o medo de perder, não o desejo de ganhar. Anote as respostas — você vai usar as palavras DELE para vender.</p>
+      <div class="spin-grid">
+        <div class="spin-card">
+          <div class="spin-letter">S</div><div class="spin-label">Situação</div>
+          <ul class="spin-questions">
+            <li>"Me conta sua operação atual — o que você vende?"</li>
+            <li>"Qual o faturamento médio dos últimos 3 meses?"</li>
+            <li>"Você tem equipe ou opera mais solo?"</li>
+          </ul>
+        </div>
+        <div class="spin-card">
+          <div class="spin-letter">P</div><div class="spin-label">Problema</div>
+          <ul class="spin-questions">
+            <li>"O que está impedindo de crescer no ritmo que quer?"</li>
+            <li>"Você consegue prever quanto vai faturar no próximo mês?"</li>
+            <li>"Se você tirar uma semana — o que acontece com a operação?"</li>
+          </ul>
+        </div>
+        <div class="spin-card">
+          <div class="spin-letter">I</div><div class="spin-label">Implicação</div>
+          <ul class="spin-questions">
+            <li>"E se daqui a 12 meses nada disso tiver mudado — quanto isso te custa?"</li>
+            <li>"Você já tentou resolver isso antes? O que aconteceu?"</li>
+            <li>"Quanto está deixando na mesa todo mês por não ter previsibilidade?"</li>
+          </ul>
+        </div>
+        <div class="spin-card">
+          <div class="spin-letter">N</div><div class="spin-label">Necessidade</div>
+          <ul class="spin-questions">
+            <li>"O que mudaria se você tivesse um sistema rodando sem depender de você?"</li>
+            <li>"Se existisse uma forma de instalar previsibilidade em 90 dias — o que valeria?"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>04</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">20–45 min</div>
+      <h3>Construção de Valor — Mecanismo</h3>
+      <p>Instale autoridade técnica e conecte cada entrega à dor diagnosticada. Use a estrutura ABCD: <strong>A</strong>presenta · <strong>B</strong>enefício conectado à dor DELE · <strong>C</strong>redencial (número da Bilhon) · <strong>D</strong>etalhe (materialidade). Após cada entrega: "Faz sentido até aqui?"</p>
+      <div class="fase-alerta">IMPORTANTE: apresente APENAS a frente que faz sentido para o perfil dele. Não tente vender a Flywheel inteira — confunde e dilui o valor.</div>
+      <div class="fase-destaque">Exemplo F1: "A primeira frente garante que entra dinheiro todo dia — independente de lançamento. Você me disse que seus meses são irregulares — é exatamente isso que resolve. A Bilhon gerou R$ 140M nessa modalidade em 12 anos. Não é promessa — é operação auditável."</div>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>05</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">45–50 min · ⚠ A peça que quase ninguém usa</div>
+      <h3>Dúvidas — Antes do Preço</h3>
+      <p>"Antes de eu te falar os próximos passos — tem alguma dúvida sobre o que apresentei até aqui?"</p>
+      <div class="fase-alerta">NUNCA pule essa fase. É onde você dissolve 70% das objeções antes delas virarem barreira. A emoção está alta e o preço ainda não criou tensão.</div>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>06</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">50–55 min</div>
+      <h3>Ancoragem</h3>
+      <p>Crie a régua de valor antes de revelar o preço. Use referências que o cliente CONCORDA — senão vira balela. Revele uma por vez.</p>
+      <div class="fase-destaque">"Contratar um CMO sênior custa R$ 25–40k/mês. Em 3 meses: R$ 75–120k sem garantia nenhuma." · "Uma agência de performance: R$ 15–50k/mês, sem entrar na operação." · "Um lançamento mal calibrado pode queimar R$ 80–200k com ROI negativo."</div>
+      <p>Após as âncoras: <em>"Se o Motor valesse só o que você economizaria em não contratar um CMO por 3 meses — já valeria a pena?"</em> — e espere o "vale a pena" da boca dele.</p>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>07</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">55–65 min</div>
+      <h3>Stacking & Preço</h3>
+      <p>Stacking item-a-item → total alto → só então o preço. Após revelar R$ 250k: pausa. Não fale mais. Deixe o número assentar.</p>
+      <div class="fase-destaque" style="border-left-color:var(--gold);background:rgba(201,168,76,0.06);">"E tem uma cláusula no contrato que muda tudo: se a implementação não gerar pelo menos R$ 100k de lucro extra — você paga apenas R$ 50k. Os outros R$ 200k só são cobrados depois que esse caixa novo existir. O risco financeiro real para você é R$ 50k."</div>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>08</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">65–75 min</div>
+      <h3>Pacto & Fechamento A/B</h3>
+      <p>Micro-compromissos antes do fechamento: "Você utilizaria o que eu te apresentei?" · "Faz sentido para o momento do seu negócio?" · "Se tiver uma condição que encaixa — posso te considerar cliente?"</p>
+      <div class="fase-destaque">"A gente pode estruturar de duas formas — você entra com R$ 50k agora e o restante conforme o Motor gera resultado, ou posso verificar outra condição. Qual faz mais sentido para você agora?"</div>
+      <div class="fase-alerta">Silêncio após o A/B. Quem fala primeiro perde. Sustente o silêncio — olho no olho, calmo, convicto.</div>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="fase-num"><span>09</span></div>
+    <div class="fase-content">
+      <div class="fase-tag">75–90 min · Onde a venda certa morre</div>
+      <h3>Rito de Pagamento</h3>
+      <p>"Perfeito. Deixa eu abrir o seu link aqui." [enquanto abre, puxa assunto leve — despressuriza] "Pronto, te mandei no WhatsApp. Vê se chegou." "Você consegue fazer agora?"</p>
+      <div class="fase-alerta">Se disser "posso fazer amanhã?": "Amanhã funciona burocraticamente, mas hoje eu consigo garantir sua vaga e acionar o squad. Amanhã já não consigo prometer isso."</div>
+      <div class="fase-destaque" style="border-left-color:var(--gold);">REGRA DE FERRO: nunca deixe pagar depois. 80% das vezes não faz. Pago → parabéns caloroso + coleta de dados + agenda onboarding ao vivo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOTECA DE OBJEÇÕES -->
+<section class="objecoes-section">
+  <div class="section-title">04 · Biblioteca de Objeções — Nunca Seja Pego de Surpresa</div>
+  <p class="biblioteca-intro">Regra de ouro: nunca responda sem clarificar primeiro.</p>
+  <div class="regra-ouro-obj"><strong>"Quando você diz X — você está se referindo a quê especificamente?"</strong> — pergunte sempre antes de responder. A objeção que você ouviu raramente é a objeção real.</div>
+
+  <div class="biblioteca-controles">
+    <input type="text" class="busca-input" id="buscaInput" placeholder="Digite a objeção que você ouviu..." onkeyup="filtrarObjecoes()">
+    <div class="filtros" id="filtros">
+      <button class="filtro-btn active" onclick="setFiltro(this,'todos')">Todas</button>
+      <button class="filtro-btn" onclick="setFiltro(this,'preco')">Preço</button>
+      <button class="filtro-btn" onclick="setFiltro(this,'tempo')">Tempo</button>
+      <button class="filtro-btn" onclick="setFiltro(this,'autoridade')">Autoridade</button>
+      <button class="filtro-btn" onclick="setFiltro(this,'confianca')">Confiança</button>
+      <button class="filtro-btn" onclick="setFiltro(this,'experiencia')">Experiência</button>
+      <button class="filtro-btn" onclick="setFiltro(this,'necessidade')">Necessidade</button>
+      <button class="filtro-btn" onclick="setFiltro(this,'operacional')">Operacional</button>
+    </div>
+  </div>
+  <div class="biblioteca-stats" id="bibliotecaStats">Exibindo <span id="countVisible">104</span> de <span>104</span> objeções</div>
+
+  <div id="listaObjecoes">
+  </div>
+  <div class="nenhum-resultado" id="nenhumResultado">Nenhuma objeção encontrada. Tente outros termos.</div>
+</section>
+
+<section class="frases-section">
+  <div class="section-title">05 · Frases que Fecham</div>
+  <div class="frases-grid">
+    <div class="frase-card"><span class="frase-label">Agitar a dor</span><div class="frase-texto">"E se daqui a 12 meses nada disso tiver mudado — quanto isso te custa?"</div></div>
+    <div class="frase-card"><span class="frase-label">Ancoragem</span><div class="frase-texto">"Se valesse só o que você economizaria em não contratar um CMO — já valeria?"</div></div>
+    <div class="frase-card"><span class="frase-label">Segurar o preço</span><div class="frase-texto">"Eu tô te falando o valor. O preço a gente vê ainda."</div></div>
+    <div class="frase-card"><span class="frase-label">A cláusula</span><div class="frase-texto">"O risco financeiro real é R$ 50k. A Bilhon só recebe o resto depois que você já ganhou."</div></div>
+    <div class="frase-card"><span class="frase-label">Pacto</span><div class="frase-texto">"Se tiver uma condição que encaixa hoje — posso te considerar cliente?"</div></div>
+    <div class="frase-card"><span class="frase-label">Rito de pagamento</span><div class="frase-texto">"Te mandei o link no WhatsApp. Consegue fazer agora?"</div></div>
+  </div>
+</section>
+
+<section class="checklist-section">
+  <div class="section-title">06 · Checklist da Call — Cole na Parede</div>
+  <div class="checklist-grupos">
+    <div class="checklist-grupo">
+      <h4>Antes da call</h4>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Li o formulário completo</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Pesquisei o negócio do lead</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Identifiquei qual frente da Flywheel faz sentido</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Entrei presumindo a venda</div></div>
+    </div>
+    <div class="checklist-grupo">
+      <h4>Durante a call</h4>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Rapport antes de qualquer pergunta</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Agitei a implicação da dor</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Mostrei UMA frente com materialidade</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Conectei cada entrega à dor dele (ABCD)</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text"><strong>Dúvidas antes do preço</strong></div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Ancoragem → ouvi "vale a pena"</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Stacking → preço → <strong>cláusula</strong></div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Pacto → A/B → silêncio</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Link na frente + "pode fazer agora?"</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text"><strong>Não deixei pagar depois</strong></div></div>
+    </div>
+    <div class="checklist-grupo">
+      <h4>Depois da call</h4>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Parabéns caloroso</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Coletei dados completos</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Agendei onboarding ao vivo</div></div>
+      <div class="checklist-item"><div class="check-box"></div><div class="check-text">Registrei no CRM (DataCrazy)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scorecard-section">
+  <div class="section-title">07 · Scorecard</div>
+  <div class="scorecard-grid">
+    <div class="score-card"><div class="score-metric">Show-up</div><div class="score-label">Comparecimento</div><div class="score-desc">% de agendados que aparecem na call</div></div>
+    <div class="score-card"><div class="score-metric">Pitch</div><div class="score-label">Apresentação → Sim</div><div class="score-desc">% de calls que chegaram na proposta</div></div>
+    <div class="score-card"><div class="score-metric">A Métrica Crítica</div><div class="score-label">Sim → Pago</div><div class="score-desc">Meta: 88% · quem disse sim pagou ao vivo</div></div>
+    <div class="score-card"><div class="score-metric">Close Geral</div><div class="score-label">Show → Pago</div><div class="score-desc">Meta inicial 20% · consolidado 30%+</div></div>
+  </div>
+</section>
+
+<section class="regras-section">
+  <div class="section-title">08 · Regras de Ouro</div>
+  <div class="regras-lista">
+    <div class="regra-item"><div class="regra-num">01</div><div class="regra-texto">Valor antes de preço — <em>sempre 30–40 min de construção</em></div></div>
+    <div class="regra-item"><div class="regra-num">02</div><div class="regra-texto">A cláusula é seu maior argumento — <em>use antes que ele pergunte</em></div></div>
+    <div class="regra-item"><div class="regra-num">03</div><div class="regra-texto">Nunca responda objeção sem clarificar primeiro — <em>pergunte antes</em></div></div>
+    <div class="regra-item"><div class="regra-num">04</div><div class="regra-texto">Silêncio após fechamento A/B — <em>quem fala primeiro perde</em></div></div>
+    <div class="regra-item"><div class="regra-num">05</div><div class="regra-texto">Nunca deixe pagar depois — <em>80% das vezes não volta</em></div></div>
+    <div class="regra-item"><div class="regra-num">06</div><div class="regra-texto">Use as palavras DELE para vender — <em>não as suas</em></div></div>
+    <div class="regra-item"><div class="regra-num">07</div><div class="regra-texto">Apresente UMA frente — <em>não tente vender a Flywheel inteira</em></div></div>
+    <div class="regra-item"><div class="regra-num">08</div><div class="regra-texto">Fechar e pagar ao vivo — <em>sim que dorme vira não</em></div></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-logo">BILHON · OS</div>
+  <div class="footer-tag">Playbook do Closer · v1 · Diretoria Comercial</div>
+</footer>
+
+<script>
+const objecoes = [
+  // PREÇO
+  {cat:"preco",dif:"alta",trigger:"É muito caro",abordagens:[
+    {label:"Abordagem 1 — Clarificar e comparar",texto:"Clarificar: <em>'Quando você diz caro — você está comparando com o quê?'</em> Se comparando com mentoria: <strong>'Faz sentido comparar — mas o que eu te apresentei não é ensino, é implementação. A Bilhon entra e opera. Você não aprende a fazer — você tem feito.'</strong>"},
+    {label:"Abordagem 2 — A cláusula",texto:"<strong>'O risco real é R$ 50k. Os outros R$ 200k só saem depois que o caixa novo já existir. Você não está pagando R$ 250k agora — está apostando R$ 50k no Motor que gerou R$ 360M.'</strong>"},
+    {label:"Abordagem 3 — ROI",texto:"<em>'Caro em relação a quê? A não resolver? Você me disse que está deixando R$ X na mesa todo mês. Em 6 meses isso já é R$ Xk. O Motor custa R$ 50k de risco real.'</em>"}
+  ]},
+  {cat:"preco",dif:"alta",trigger:"Não tenho esse dinheiro agora",abordagens:[
+    {label:"Abordagem 1 — Clarificar liquidez",texto:"<em>'Você não tem agora como recurso disponível, ou o negócio não tem esse faturamento?'</em> Se faturamento existe: <strong>'A entrada é R$ 50k. O resto só depois que o Motor gerar o caixa. Quer dizer — você paga com o dinheiro que o Motor vai gerar.'</strong>"},
+    {label:"Abordagem 2 — Estruturar",texto:"<strong>'Posso verificar uma condição de entrada diferente. O importante é que o Motor comece a rodar. Me diz: você consegue R$ 25k de entrada?'</strong> Nunca aceite 'não tenho dinheiro' sem explorar."}
+  ]},
+  {cat:"preco",dif:"media",trigger:"R$ 250k é muito para o meu momento",abordagens:[
+    {label:"Abordagem 1 — Relativizar o momento",texto:"<em>'Qual momento seria o certo? Quando você tem mais dinheiro, vai querer arriscar menos — não mais. O Motor é exatamente o que cria o próximo nível de faturamento.'</em>"},
+    {label:"Abordagem 2 — Cláusula como proteção de momento",texto:"<strong>'É exatamente por isso que a cláusula existe. Você não precisa ter R$ 250k agora. Você precisa ter R$ 50k de comprometimento e confiança no processo.'</strong>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Vou pesquisar outras opções",abordagens:[
+    {label:"Abordagem 1 — Entender a comparação",texto:"<em>'Faz sentido comparar. O que você está buscando especificamente nessa pesquisa — preço menor, garantia maior ou uma abordagem diferente?'</em>"},
+    {label:"Abordagem 2 — Posicionar a singularidade",texto:"<strong>'Se a comparação for por preço, vai encontrar opções mais baratas. Mas nenhuma delas tem o histórico de R$ 360M, a cláusula de performance e o squad que entra na sua operação. O que você está comparando não é igual.'</strong>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Consegue dar desconto?",abordagens:[
+    {label:"Abordagem 1 — Não negociar na lógica do preço",texto:"<em>'O que a gente pode fazer é estruturar de formas diferentes — entrada menor, restante atrelado ao resultado. Mas o desconto no valor total não existe porque ele depende do resultado que a Bilhon vai gerar junto com você.'</em>"},
+    {label:"Abordagem 2 — Redirecionar",texto:"<strong>'Mais importante que o desconto é que você saia dessa call sabendo que R$ 50k é o risco real. O desconto não muda a equação — a cláusula já faz isso.'</strong>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Posso parcelar em mais vezes?",abordagens:[
+    {label:"Abordagem 1 — Explorar opções",texto:"<em>'Depende da entrada. Me diz: quanto você consegue colocar agora? A partir daí a gente vê como estruturar o restante atrelado ao resultado.'</em>"}
+  ]},
+  {cat:"preco",dif:"baixa",trigger:"Minha empresa não tem budget aprovado",abordagens:[
+    {label:"Abordagem 1 — Quem aprova o budget",texto:"<em>'Quem tem autoridade para aprovar? Essa pessoa consegue entrar numa call de 15 minutos agora ou amanhã? Posso apresentar os pontos principais diretamente para ela.'</em>"},
+    {label:"Abordagem 2 — Urgência",texto:"<strong>'Enquanto o budget não é aprovado, qual é o custo mensal de não ter esse sistema rodando? Isso também é uma decisão financeira.'</strong>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Já gastei muito com consultoria esse ano",abordagens:[
+    {label:"Abordagem 1 — Diferenciar do que foi gasto",texto:"<em>'Entendo — e é exatamente essa experiência que me preocupa. O que você gastou antes: foi implementação ou foi ensinamento? A Bilhon não ensina — instala e opera junto. O risco financeiro é diferente.'</em>"}
+  ]},
+  {cat:"preco",dif:"alta",trigger:"Preciso ver o retorno antes de pagar",abordagens:[
+    {label:"Abordagem 1 — A cláusula é exatamente isso",texto:"<strong>'É exatamente o que a cláusula garante. Você não paga o valor integral antes de ver resultado. Os R$ 200k só saem depois que o Motor gerou pelo menos R$ 100k de lucro extra. O retorno vem antes do pagamento completo.'</strong>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Meu sócio vai achar caro demais",abordagens:[
+    {label:"Abordagem 1 — Trazer o sócio",texto:"<em>'Faz todo sentido ele participar dessa decisão. Você consegue chamar ele agora ou amanhã? Posso repetir os pontos da cláusula diretamente para vocês dois.'</em>"},
+    {label:"Abordagem 2 — Armar você para a conversa",texto:"<strong>'O argumento mais importante para ele: o risco real é R$ 50k, não R$ 250k. Os outros R$ 200k só saem quando o Motor já tiver gerado o caixa novo. Ele vai concordar que é uma aposta justa?'</strong>"}
+  ]},
+  {cat:"preco",dif:"baixa",trigger:"Não vale R$ 250k",abordagens:[
+    {label:"Abordagem 1 — Clarificar a régua de valor",texto:"<em>'O que você usa como parâmetro para esse valor? Me ajuda a entender — porque a comparação muda muito se for com mentoria, agência ou CMO.'</em>"},
+    {label:"Abordagem 2 — Reconectar ao resultado",texto:"<strong>'Se o Motor gerar R$ 100k de lucro extra em 90 dias e você pagou R$ 50k de entrada — qual foi o retorno sobre o que você arriscou? Isso não vale R$ 250k?'</strong>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Prefiro investir em tráfego pago",abordagens:[
+    {label:"Abordagem 1 — Complementaridade",texto:"<em>'Tráfego pago traz lead. O Motor converte e retém. Sem estrutura de conversão, você está pagando para trazer gente que vai embora. Os dois trabalham juntos.'</em>"},
+    {label:"Abordagem 2 — ROI do tráfego sem estrutura",texto:"<strong>'Você já faz tráfego hoje. Qual é o seu CAC atual? Agora imagina esse mesmo tráfego entrando numa operação com o Motor instalado. O resultado muda completamente.'</strong>"}
+  ]},
+
+  // TEMPO
+  {cat:"tempo",dif:"alta",trigger:"Preciso pensar",abordagens:[
+    {label:"Abordagem 1 — Clarificar o que é pensar",texto:"<em>'Faz sentido. O que especificamente você precisa pensar?'</em> Se for sobre dinheiro → voltar para a cláusula. Se for sobre resultado → perguntar qual parte da implementação ainda tem dúvida. <strong>NUNCA aceite 'vou pensar' sem clarificar — é objeção disfarçada.</strong>"},
+    {label:"Abordagem 2 — Urgência real",texto:"<strong>'Pensar faz sentido. Mas enquanto você pensa, o custo de não ter o Motor continua correndo. Me diz: qual é a dúvida principal que está no meio?'</strong>"},
+    {label:"Abordagem 3 — Sim que dorme",texto:"<em>'Vou te dizer o que eu aprendi: decisões assim raramente ficam melhores com o tempo. A dúvida que você tem agora vai ser a mesma amanhã — mas com menos energia para resolver.'</em>"}
+  ]},
+  {cat:"tempo",dif:"alta",trigger:"Não é o momento certo",abordagens:[
+    {label:"Abordagem 1 — Quando é o momento",texto:"<em>'Qual seria o momento certo? O que precisa mudar no seu negócio para esse ser o momento?'</em> Geralmente a resposta revela que precisam de mais dinheiro ou mais estabilidade — que é exatamente o que o Motor gera."},
+    {label:"Abordagem 2 — O custo de esperar",texto:"<strong>'Cada mês sem o Motor é um mês com o problema que você me descreveu. Você me disse que está perdendo R$ X/mês. Esperar 3 meses custa R$ Xk. O Motor custa R$ 50k de risco.'</strong>"}
+  ]},
+  {cat:"tempo",dif:"media",trigger:"Estou muito ocupado agora",abordagens:[
+    {label:"Abordagem 1 — O Motor resolve a ocupação",texto:"<em>'Exatamente por isso o Motor faz sentido agora. Você está ocupado porque ainda depende de você. A Flywheel retira você do gargalo. Você vai continuar ocupado por mais quanto tempo?'</em>"},
+    {label:"Abordagem 2 — Baixo esforço do cliente",texto:"<strong>'A implementação é feita pelo squad da Bilhon. Sua ocupação durante os 3 meses é baixíssima — você aprova, acompanha e toma decisões. Não executa.'</strong>"}
+  ]},
+  {cat:"tempo",dif:"media",trigger:"Vou esperar o próximo trimestre",abordagens:[
+    {label:"Abordagem 1 — Custo do adiamento",texto:"<em>'O que acontece no seu negócio nesse trimestre que está esperando? E se o Motor estivesse rodando agora — o que seria diferente em 90 dias?'</em>"}
+  ]},
+  {cat:"tempo",dif:"media",trigger:"Estou num momento de transição",abordagens:[
+    {label:"Abordagem 1 — Transição é o melhor momento",texto:"<strong>'Momentos de transição são os melhores para instalar infraestrutura. Você está reescrevendo as regras do negócio — instalar o Motor agora significa que a nova fase já começa com estrutura.'</strong>"}
+  ]},
+  {cat:"tempo",dif:"baixa",trigger:"Posso ligar depois para fechar?",abordagens:[
+    {label:"Abordagem 1 — Manter ao vivo",texto:"<em>'Claro que você pode. Mas vou ser honesto: hoje eu consigo garantir sua vaga e acionar o squad imediatamente. Amanhã já não consigo prometer essa disponibilidade. Faz sentido resolver agora enquanto estamos juntos?'</em>"}
+  ]},
+  {cat:"tempo",dif:"media",trigger:"Preciso resolver outras coisas primeiro",abordagens:[
+    {label:"Abordagem 1 — Identificar o que vem primeiro",texto:"<em>'O que especificamente precisa ser resolvido antes? Pergunto porque pode ser que o Motor ajude justamente com isso — ou que a ordem faça sentido mudar.'</em>"}
+  ]},
+  {cat:"tempo",dif:"media",trigger:"Final do ano não é boa hora para investir",abordagens:[
+    {label:"Abordagem 1 — Planejamento de ano novo",texto:"<strong>'Exatamente por isso faz sentido começar agora. Em 90 dias o Motor está rodando — você entra no novo ano com a estrutura instalada e operando, não no primeiro trimestre ainda implementando.'</strong>"}
+  ]},
+  {cat:"tempo",dif:"baixa",trigger:"Acabei de contratar pessoas novas na equipe",abordagens:[
+    {label:"Abordagem 1 — Motor acelera onboarding",texto:"<em>'Perfeito timing. O Motor vai dar estrutura para essas pessoas novas operarem. Em vez de elas aprenderem no caos, elas já entram num sistema com processos instalados.'</em>"}
+  ]},
+  {cat:"tempo",dif:"media",trigger:"Estou prestes a lançar um produto",abordagens:[
+    {label:"Abordagem 1 — Motor potencializa o lançamento",texto:"<strong>'Qual frente o lançamento usa? Se for F2 (movimento), o Motor maximiza a conversão. Você vai trazer atenção — faz sentido ter estrutura para convertê-la ao máximo.'</strong>"}
+  ]},
+
+  // AUTORIDADE
+  {cat:"autoridade",dif:"alta",trigger:"Preciso consultar meu sócio",abordagens:[
+    {label:"Abordagem 1 — Trazer o sócio agora",texto:"<em>'Faz todo sentido ele participar. Ele consegue entrar na call agora? Posso repetir os pontos principais em 10 minutos — especialmente a cláusula.'</em>"},
+    {label:"Abordagem 2 — Armar o founder",texto:"<strong>'Entendo. O argumento principal para ele: o risco financeiro real é R$ 50k — os outros R$ 200k só saem quando o Motor gerar o caixa. Me diz: se você fosse apresentar isso para ele, qual seria a maior dúvida dele?'</strong>"},
+    {label:"Abordagem 3 — Selar o compromisso",texto:"<em>'Você mesmo, sem a opinião dele — acha que faz sentido para o negócio?'</em> Se sim: <strong>'Então vamos garantir sua vaga agora e você apresenta para ele depois como decisão tomada, não como dúvida.'</strong>"}
+  ]},
+  {cat:"autoridade",dif:"alta",trigger:"Preciso falar com minha esposa/marido",abordagens:[
+    {label:"Abordagem 1 — Trazer ao vivo",texto:"<em>'Ela/ele consegue entrar na call agora? A conversa fica muito mais fácil quando a cláusula é apresentada diretamente — porque muda completamente a percepção do risco.'</em>"},
+    {label:"Abordagem 2 — Entender o papel",texto:"<strong>'Ela/ele participa das decisões financeiras do negócio ou é uma decisão pessoal? Pergunto para entender o que precisa ser alinhado.'</strong>"}
+  ]},
+  {cat:"autoridade",dif:"media",trigger:"Vou apresentar para meu board",abordagens:[
+    {label:"Abordagem 1 — Documentar para o board",texto:"<em>'Faz sentido. O que o board vai querer ver? Posso te mandar um documento com os números, a cláusula e os casos de referência — para facilitar a apresentação.'</em>"},
+    {label:"Abordagem 2 — Quando é o board",texto:"<strong>'Quando é a próxima reunião? Porque se for daqui a 2 semanas, você pode ter o Motor aprovado e começando antes do fim do mês.'</strong>"}
+  ]},
+  {cat:"autoridade",dif:"media",trigger:"Minha empresa precisa de aprovação do jurídico",abordagens:[
+    {label:"Abordagem 1 — Facilitar o processo",texto:"<em>'Isso é standard. Posso te mandar o contrato agora para o jurídico revisar. Quanto tempo costuma levar na empresa de vocês? A gente agenda a assinatura para depois da aprovação.'</em>"}
+  ]},
+  {cat:"autoridade",dif:"media",trigger:"Preciso consultar meu contador/CFO",abordagens:[
+    {label:"Abordagem 1 — Perspectiva financeira",texto:"<strong>'A pergunta para o contador é simples: R$ 50k de risco real, com obrigação de gerar R$ 100k de resultado antes de cobrar os outros R$ 200k — qual é o ROI mínimo garantido pela estrutura do contrato?'</strong>"}
+  ]},
+  {cat:"autoridade",dif:"baixa",trigger:"Sou o dono mas prefiro consultar minha equipe",abordagens:[
+    {label:"Abordagem 1 — Decisão do dono",texto:"<em>'Ouvir a equipe faz sentido. Mas quero entender: você, como dono, vê valor no que apresentei? Porque a equipe vai opinar sobre execução — a decisão estratégica é sua.'</em>"}
+  ]},
+
+  // CONFIANÇA
+  {cat:"confianca",dif:"alta",trigger:"Nunca ouvi falar da Bilhon",abordagens:[
+    {label:"Abordagem 1 — Os números falam",texto:"<strong>'R$ 360M em 12 anos dentro de uma única holding. R$ 24M em um dia no Finch Day. R$ 128M em 50 dias — maior lançamento da América Latina em 2023. A Bilhon não precisa de publicidade — os números são auditáveis.'</strong>"},
+    {label:"Abordagem 2 — A cláusula como prova",texto:"<em>'Entendo. E é exatamente por isso que a cláusula existe. Não pedimos que você confie na nossa reputação — pedimos que você confie na estrutura contratual. Se não funcionar, você paga R$ 50k. Ponto.'</em>"}
+  ]},
+  {cat:"confianca",dif:"alta",trigger:"Parece bom demais para ser verdade",abordagens:[
+    {label:"Abordagem 1 — A cláusula é a prova",texto:"<strong>'É exatamente o que você deveria pensar. E é por isso que a cláusula existe. Se fosse só promessa, não colocávamos isso no contrato. A Bilhon só recebe o valor integral depois que você gerou o resultado. Isso não é promessa — é obrigação contratual.'</strong>"},
+    {label:"Abordagem 2 — Os números reais",texto:"<em>'Os números são públicos. R$ 24M em um dia. R$ 128M em 50 dias. ClickMax com dezenas de milhares de usuários no D1. São resultados da própria operação da Bilhon — não de clientes.'</em>"}
+  ]},
+  {cat:"confianca",dif:"alta",trigger:"Já fui enganado por promessa igual",abordagens:[
+    {label:"Abordagem 1 — Validar a desconfiança",texto:"<em>'Faz todo sentido essa resistência. Pergunta: quando você foi enganado antes — tinha uma cláusula contratual que obrigava o fornecedor a gerar resultado antes de cobrar o valor total?'</em> Se não: <strong>'É exatamente essa diferença. A Bilhon não faz promessa — faz contrato.'</strong>"}
+  ]},
+  {cat:"confianca",dif:"media",trigger:"Não confio em consultoria",abordagens:[
+    {label:"Abordagem 1 — A Bilhon não é consultoria",texto:"<strong>'A Bilhon não é consultoria. Consultoria dá diagnóstico e vai embora. A Bilhon entra na operação e executa junto. E só cobra o valor integral depois que o resultado foi gerado.'</strong>"}
+  ]},
+  {cat:"confianca",dif:"media",trigger:"Você está só falando bem da própria empresa",abordagens:[
+    {label:"Abordagem 1 — Dados verificáveis",texto:"<em>'Correto — por isso os números são auditáveis. R$ 360M em 12 anos dentro da própria holding. ClickMax com dezenas de milhares de usuários. São fatos, não marketing.'</em>"}
+  ]},
+  {cat:"confianca",dif:"media",trigger:"Preciso ver cases de clientes parecidos comigo",abordagens:[
+    {label:"Abordagem 1 — Oferecer referências",texto:"<em>'Posso te conectar com clientes que operam no mesmo segmento. Mas te digo: o Motor funciona porque é baseado em princípios de negócio, não em segmento. O que muda é qual frente da Flywheel faz mais sentido.'</em>"}
+  ]},
+  {cat:"confianca",dif:"media",trigger:"Quero ver o contrato antes de decidir",abordagens:[
+    {label:"Abordagem 1 — Transparência total",texto:"<strong>'Claro. Posso te mandar agora mesmo. A cláusula de performance está explícita — R$ 100k de resultado ou você paga só R$ 50k. Você vê o contrato e a gente fecha ainda hoje?'</strong>"}
+  ]},
+  {cat:"confianca",dif:"alta",trigger:"Isso parece esquema de pirâmide",abordagens:[
+    {label:"Abordagem 1 — Clarificar o modelo",texto:"<em>'Entendo a desconfiança. Pirâmide é modelo baseado em recrutamento — não em entrega. A Bilhon é uma holding que opera seus próprios negócios e implementa o mesmo sistema em negócios de founders. Não tem recrutamento, não tem downline, não tem royalties de captação.'</em>"}
+  ]},
+  {cat:"confianca",dif:"baixa",trigger:"Como sei que o squad é qualificado?",abordagens:[
+    {label:"Abordagem 1 — Credenciais do squad",texto:"<strong>'O squad executou R$ 360M dentro da própria holding — não em teoria. Paulo Lacerda, Eduardo Heluany e Carolina Pedrini são especialistas que operam a Flywheel internamente antes de implementar para clientes.'</strong>"}
+  ]},
+  {cat:"confianca",dif:"media",trigger:"Já vi muita gente prometer resultado e não entregar",abordagens:[
+    {label:"Abordagem 1 — Contrato, não promessa",texto:"<em>'É exatamente por isso que a cláusula existe. Não é promessa — é obrigação contratual. Se não gerar R$ 100k de lucro extra, você paga R$ 50k e acabou. A Bilhon arca com o risco financeiro, não você.'</em>"}
+  ]},
+
+  // EXPERIÊNCIA PASSADA
+  {cat:"experiencia",dif:"alta",trigger:"Já tentei mentoria e não funcionou",abordagens:[
+    {label:"Abordagem 1 — Mentoria vs implementação",texto:"<em>'Ouço isso bastante — e faz sentido a resistência. O que foi diferente nas mentorias anteriores é que você aprendeu, mas não teve quem operasse junto com você. <strong>A Bilhon não ensina — instala.</strong> O squad entra na sua operação e executa. O que teria sido diferente se em vez de aprender, você tivesse alguém operando ao seu lado?'</em>"},
+    {label:"Abordagem 2 — O que a mentoria não tem",texto:"<strong>'Mentoria não tem cláusula de resultado. A Bilhon tem. É uma diferença estrutural, não de qualidade.'</strong>"}
+  ]},
+  {cat:"experiencia",dif:"alta",trigger:"Já contratei agência e não funcionou",abordagens:[
+    {label:"Abordagem 1 — Agência vs implementação",texto:"<em>'A agência entrega execução sem entrar na sua estratégia. Se você cancelar, para tudo. O Motor é instalado dentro do seu negócio — quando a Bilhon sai, ele continua rodando sem nós.'</em>"},
+    {label:"Abordagem 2 — Dependência vs autonomia",texto:"<strong>'O objetivo dos 3 meses é que você não precise mais de nós. Agência cria dependência. O Motor cria independência.'</strong>"}
+  ]},
+  {cat:"experiencia",dif:"media",trigger:"Já participei de um programa assim e foi hype",abordagens:[
+    {label:"Abordagem 1 — O que é hype vs o que é operação",texto:"<em>'Hype é quando a promessa não tem estrutura de entrega. A Bilhon tem 12 anos de operação própria com R$ 360M de resultado auditável. E a cláusula coloca isso em contrato — não em marketing.'</em>"}
+  ]},
+  {cat:"experiencia",dif:"media",trigger:"Minha última contratação foi um fracasso",abordagens:[
+    {label:"Abordagem 1 — O que foi diferente",texto:"<strong>'O que aconteceu especificamente? Pergunto porque quero entender se o que você viveu foi falha de execução, de estratégia ou de estrutura contratual — porque cada um deles tem uma proteção diferente no que eu estou apresentando.'</strong>"}
+  ]},
+  {cat:"experiencia",dif:"media",trigger:"Já investi em infoproduto e perdi dinheiro",abordagens:[
+    {label:"Abordagem 1 — Modelo completamente diferente",texto:"<em>'Infoproduto é conteúdo — você aprende e aplica sozinho, ou não aplica. A Bilhon não vende conteúdo — vende implementação. O squad executa dentro da sua operação. São modelos diferentes.'</em>"}
+  ]},
+  {cat:"experiencia",dif:"baixa",trigger:"O mercado está saturado de gurus",abordagens:[
+    {label:"Abordagem 1 — A Bilhon não é guru",texto:"<strong>'Concordo com você — e é por isso que a Bilhon não entra nessa categoria. Guru vende audiência. A Bilhon vende resultado com cláusula contratual. É uma empresa de implementação, não de conteúdo.'</strong>"}
+  ]},
+  {cat:"experiencia",dif:"alta",trigger:"Contratei um consultor caro que sumiu depois",abordagens:[
+    {label:"Abordagem 1 — Estrutura de acompanhamento",texto:"<em>'Entendo a experiência ruim. Na Bilhon o squad tem responsabilidade contratual — não é prestação de serviço eventual. E a cláusula vincula o pagamento ao resultado, não ao tempo de entrega.'</em>"}
+  ]},
+
+  // NECESSIDADE
+  {cat:"necessidade",dif:"alta",trigger:"Meu negócio é diferente",abordagens:[
+    {label:"Abordagem 1 — O Motor é princípio, não fórmula",texto:"<em>'Todo founder acha que o negócio é diferente. E em vários aspectos é. O Motor não é uma fórmula igual para todos — é uma Flywheel que se adapta. Qual frente você acha que não se aplica ao seu modelo?'</em>"},
+    {label:"Abordagem 2 — Agitar a dor universal",texto:"<strong>'O que não é diferente: você precisa de caixa previsível, você é o gargalo, e a operação para quando você para. Isso é universal entre founders do seu perfil.'</strong>"}
+  ]},
+  {cat:"necessidade",dif:"alta",trigger:"Não acho que isso resolve meu problema",abordagens:[
+    {label:"Abordagem 1 — Retomar o diagnóstico",texto:"<em>'Você me disse que [repita a dor dele com as palavras dele]. Qual frente da Flywheel você acha que não resolveria isso? Quero entender onde está o gap.'</em>"},
+    {label:"Abordagem 2 — Proposta de diagnóstico",texto:"<strong>'Me diz qual é o problema principal. Vou te mostrar exatamente qual frente resolve — e se nenhuma resolver, eu mesmo te digo que não faz sentido fechar.'</strong>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Não preciso disso agora",abordagens:[
+    {label:"Abordagem 1 — O que precisaria acontecer",texto:"<em>'O que precisaria acontecer no negócio para você precisar? Pergunto porque geralmente a resposta é: mais faturamento, mais estabilidade, mais previsibilidade — que é exatamente o que o Motor gera.'</em>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Meu negócio vai bem, não preciso mudar",abordagens:[
+    {label:"Abordagem 1 — Crescimento vs escala",texto:"<strong>'Ótimo momento para instalar o Motor — você tem recurso, não tem urgência e pode fazer com calma. Negócio que vai bem sem estrutura é negócio que depende de você. O Motor instala independência antes que você precise urgentemente.'</strong>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Já tenho uma equipe boa",abordagens:[
+    {label:"Abordagem 1 — Equipe + estrutura",texto:"<em>'Equipe boa sem sistema é equipe que depende de você para tomar decisão. O Motor dá o sistema para a equipe operar de forma autônoma. Você vai de gestor para estrategista.'</em>"}
+  ]},
+  {cat:"necessidade",dif:"baixa",trigger:"Prefiro crescer orgânico",abordagens:[
+    {label:"Abordagem 1 — Motor não é paid",texto:"<strong>'A Bilhon não vende tráfego — instala estrutura. F1, F3, F5 são frentes orgânicas. O Motor é compatível com crescimento orgânico — na verdade, ele é a infraestrutura que torna o orgânico escalável.'</strong>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Já tenho um sistema de vendas funcionando",abordagens:[
+    {label:"Abordagem 1 — Complementar o que existe",texto:"<em>'Qual frente do seu sistema você acha que está no limite? Porque o Motor não substitui o que funciona — ele acelera. Me diz onde está o gargalo e eu te mostro qual frente resolve.'</em>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Não faço vendas high-ticket",abordagens:[
+    {label:"Abordagem 1 — O Motor não é só para high-ticket",texto:"<strong>'O Motor funciona em qualquer ticket — o que muda é qual frente da Flywheel faz mais sentido. F3 (escala) é especialmente poderosa para volume. Me conta qual é o seu ticket médio atual?'</strong>"}
+  ]},
+  {cat:"necessidade",dif:"baixa",trigger:"Estou satisfeito com onde estou",abordagens:[
+    {label:"Abordagem 1 — Satisfação vs crescimento",texto:"<em>'Ótimo lugar para estar. Mas te faço uma pergunta: se nada mudar nos próximos 2 anos, você estará igualmente satisfeito? Ou a satisfação atual depende de continuar trabalhando no mesmo ritmo?'</em>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Meu mercado é muito nichado",abordagens:[
+    {label:"Abordagem 1 — Nicho tem menos concorrência para o Motor",texto:"<strong>'Nicho é vantagem — porque você tem menos competição por atenção. O Motor instalado em mercado nichado gera resultado mais rápido porque a extração de valor por cliente é maior.'</strong>"}
+  ]},
+
+  // OPERACIONAL
+  {cat:"operacional",dif:"alta",trigger:"3 meses é pouco tempo",abordagens:[
+    {label:"Abordagem 1 — O que acontece em 3 meses",texto:"<em>'A implementação de UMA frente em 3 meses é suficiente para o Motor estar rodando. Não é transformação total — é uma cirurgia específica. <strong>A Bilhon passou 12 anos calibrando exatamente o que move o ponteiro mais rápido.</strong> Os 3 meses são de implementação intensa, não de planejamento.'</em>"},
+    {label:"Abordagem 2 — Prova de velocidade",texto:"<strong>'R$ 24M em um dia. R$ 128M em 50 dias. A velocidade de execução da Bilhon é o maior argumento. 3 meses é tempo suficiente quando você sabe exatamente o que fazer.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"alta",trigger:"E depois que vocês saírem?",abordagens:[
+    {label:"Abordagem 1 — Independência é o objetivo",texto:"<em>'Esse é o ponto mais importante da oferta. O objetivo dos 3 meses é que o Motor rode <strong>sem a Bilhon</strong>. Você não fica dependente de nós — fica com a infraestrutura instalada. É diferente de uma agência que, se você cancelar, para tudo.'</em>"},
+    {label:"Abordagem 2 — O Motor é seu",texto:"<strong>'O que a Bilhon instala é seu. O sistema, os processos, a estrutura — tudo fica dentro da sua empresa. Depois que saímos, você opera com autonomia.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Não tenho equipe para implementar",abordagens:[
+    {label:"Abordagem 1 — O squad da Bilhon é a equipe",texto:"<em>'O squad da Bilhon entra como a equipe de implementação. Você não precisa ter equipe própria para começar — o Motor é instalado pelo nosso time. Depois, ensinamos a operar.'</em>"},
+    {label:"Abordagem 2 — Motor como alavanca para contratar",texto:"<strong>'Na verdade, o Motor é o que te dá o caixa e a estrutura para contratar a equipe certa. Muitos clientes entram sem equipe e terminam os 3 meses sabendo exatamente quem contratar.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Não tenho tempo para implementar",abordagens:[
+    {label:"Abordagem 1 — Baixo tempo do cliente",texto:"<em>'O tempo do cliente durante a implementação é mínimo — você aprova decisões, acompanha reuniões semanais e toma decisões estratégicas. A execução é do squad.'</em>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Minha operação é muito complexa",abordagens:[
+    {label:"Abordagem 1 — Complexidade é o que o Motor organiza",texto:"<strong>'A complexidade é o sintoma — não a causa. O Motor existe para desfazer a complexidade operacional e transformar em sistema previsível. Quanto mais complexo, mais necessário.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"baixa",trigger:"Minha equipe vai resistir à mudança",abordagens:[
+    {label:"Abordagem 1 — Gestão de mudança incluída",texto:"<em>'A implementação inclui gestão de adoção. O squad trabalha com a equipe — não só com você. A resistência diminui quando as pessoas entendem o sistema que estão operando.'</em>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Já tentamos mudar processos antes e não colou",abordagens:[
+    {label:"Abordagem 1 — Mudança top-down vs instalação",texto:"<strong>'Mudança de processo imposta pela liderança raramente cola. O Motor é instalado com a equipe — não comunicado para a equipe. É diferente porque o squad opera junto.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Não sei se meu negócio suporta uma implementação agora",abordagens:[
+    {label:"Abordagem 1 — Diagnóstico de suportabilidade",texto:"<em>'Me conta o que está acontecendo na operação que te preocupa. Posso te dizer se o timing faz sentido ou se tem algo que precisaria ser resolvido primeiro.'</em>"}
+  ]},
+  {cat:"operacional",dif:"baixa",trigger:"Meu segmento tem sazonalidade",abordagens:[
+    {label:"Abordagem 1 — Instalar fora do pico",texto:"<strong>'Melhor razão para implementar fora do pico de sazonalidade. Você instala o Motor quando tem margem — e quando o pico chegar, a estrutura está rodando para maximizar o resultado.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Tenho dívidas para resolver antes",abordagens:[
+    {label:"Abordagem 1 — Motor como solução de dívida",texto:"<em>'Entendo. Mas me diz: como você vai gerar o caixa para pagar as dívidas? Se a resposta é 'trabalhando mais no mesmo ritmo' — o Motor resolve o problema na raiz. Se a entrada é R$ 50k e o Motor gera R$ 100k — você resolve a dívida com o resultado.'</em>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Trabalho com produto físico, isso funciona?",abordagens:[
+    {label:"Abordagem 1 — Flywheel funciona para produto físico",texto:"<strong>'F1 (fluxo de caixa), F3 (escala) e F4 (lucro) funcionam especialmente bem para produto físico — porque a recorrência e a margem são onde produto físico geralmente tem mais gap. Me conta seu modelo de distribuição atual.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"baixa",trigger:"Meu negócio é B2B, não B2C",abordagens:[
+    {label:"Abordagem 1 — Motor funciona para B2B",texto:"<em>'B2B tem ciclo de venda mais longo e ticket maior — o Motor foi calibrado para isso. F3 e F5 são especialmente relevantes. Qual é seu ciclo de venda atual e onde você perde mais oportunidades?'</em>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Meu modelo de negócio é muito recente",abordagens:[
+    {label:"Abordagem 1 — Instalar cedo é vantagem",texto:"<strong>'Instalar o Motor cedo é vantagem competitiva. Você não vai ter que desfazer hábitos ruins — vai construir sobre uma base limpa. Os founders que instalaram cedo escalam mais rápido.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Quero fazer isso internamente",abordagens:[
+    {label:"Abordagem 1 — Custo de fazer interno",texto:"<em>'Quanto tempo levaria para montar internamente o que a Bilhon já tem calibrado em 12 anos? E quanto custaria em erro, tempo e oportunidade perdida? O Motor é mais barato do que o aprendizado interno.'</em>"}
+  ]},
+  {cat:"operacional",dif:"baixa",trigger:"Preciso de resultado imediato, não em 3 meses",abordagens:[
+    {label:"Abordagem 1 — F1 gera caixa rápido",texto:"<strong>'F1 é a frente de fluxo de caixa imediato. Geralmente dentro de 30-45 dias já gera resultado. Os 3 meses são para instalar completamente — mas caixa aparece antes.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Já tenho CRM e ferramentas",abordagens:[
+    {label:"Abordagem 1 — Motor se integra ao que existe",texto:"<em>'O Motor não substitui suas ferramentas — usa o que você já tem ou recomenda alternativas quando necessário. O que muda é o processo, não necessariamente a plataforma.'</em>"}
+  ]},
+  {cat:"operacional",dif:"alta",trigger:"Não sei se dá certo no meu caso específico",abordagens:[
+    {label:"Abordagem 1 — Garantia estrutural",texto:"<em>'É exatamente por isso que a cláusula existe. Se não gerar R$ 100k de resultado — você paga R$ 50k. A incerteza que você sente está precificada na estrutura do contrato.'</em>"},
+    {label:"Abordagem 2 — Diagnóstico como próximo passo",texto:"<strong>'Me diz qual é o maior risco específico que você enxerga. Posso te dizer se tem solução dentro do Motor ou não.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Tenho medo de ficar dependente de vocês",abordagens:[
+    {label:"Abordagem 1 — Independência é o produto",texto:"<em>'É o oposto do que você vai viver. O objetivo dos 3 meses é que você não precise mais de nós. O Motor é instalado dentro da sua empresa — e quando saímos, ele roda sem a Bilhon.'</em>"}
+  ]},
+  {cat:"operacional",dif:"baixa",trigger:"Qual é a metodologia exatamente?",abordagens:[
+    {label:"Abordagem 1 — Flywheel de 5 frentes",texto:"<strong>'A Flywheel tem 5 frentes: F1 Fluxo de Caixa, F2 Movimento, F3 Escala, F4 Lucro, F5 Continuidade. A gente implementa UMA — a que faz mais sentido para o seu momento. Não tentamos transformar tudo de uma vez.'</strong>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"3 meses de implementação é muito curto para ver resultado",abordagens:[
+    {label:"Abordagem 1 — F1 entrega em menos de 60 dias",texto:"<em>'Depende da frente. F1 (fluxo de caixa) gera resultado entre 30 e 60 dias. A Bilhon sabe disso porque operou 12 anos antes de vender para clientes.'</em>"}
+  ]},
+
+  // OBJEÇÕES AVANÇADAS / EDGE CASES
+  {cat:"confianca",dif:"alta",trigger:"Quero garantia por escrito de resultado",abordagens:[
+    {label:"Abordagem 1 — A cláusula é isso",texto:"<strong>'A cláusula no contrato faz exatamente isso. R$ 100k de resultado ou você paga R$ 50k. Está em contrato — não em promessa verbal.'</strong>"}
+  ]},
+  {cat:"preco",dif:"alta",trigger:"Prefiro pagar por resultado, nada na entrada",abordagens:[
+    {label:"Abordagem 1 — R$ 50k é o comprometimento mínimo",texto:"<em>'A entrada de R$ 50k é o comprometimento mínimo — ela garante que ambos os lados têm pele no jogo. Um founder que não arrisca nada na implementação geralmente não executa as orientações do squad. Os outros R$ 200k são vinculados ao resultado.'</em>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Quero esperar ver o que acontece com o mercado",abordagens:[
+    {label:"Abordagem 1 — O Motor é proteção de mercado",texto:"<strong>'Quais cenários você está monitorando? Pergunto porque o Motor é exatamente o que te protege em cenários adversos — previsibilidade de caixa não depende do mercado externo.'</strong>"}
+  ]},
+  {cat:"tempo",dif:"media",trigger:"Posso entrar na próxima turma?",abordagens:[
+    {label:"Abordagem 1 — Custo de esperar uma turma",texto:"<em>'Quando seria a próxima turma? Porque cada mês sem o Motor é um mês com o problema que você me descreveu. O que você ganha esperando?'</em>"}
+  ]},
+  {cat:"confianca",dif:"media",trigger:"Vi avaliações negativas na internet",abordagens:[
+    {label:"Abordagem 1 — Verificar a fonte",texto:"<em>'O que especificamente você leu? Pergunto porque quero entender se é sobre a Bilhon OS, sobre produtos paralelos do Thiago Finch ou sobre algo diferente. E posso te dar contexto sobre o que você leu.'</em>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Tenho proposta mais barata de outro fornecedor",abordagens:[
+    {label:"Abordagem 1 — Comparar o que é comparável",texto:"<strong>'Me conta o que a proposta inclui. Só consigo comparar se souber o que está sendo oferecido. Preço menor geralmente significa menos entrega — mas quero entender o caso específico.'</strong>"}
+  ]},
+  {cat:"necessidade",dif:"alta",trigger:"Meu negócio é digital e não precisa de estrutura",abordagens:[
+    {label:"Abordagem 1 — Digital sem estrutura é o pior caso",texto:"<em>'Negócio digital sem estrutura é o que mais sofre com inconsistência — porque a velocidade do digital amplifica tanto os resultados quanto os problemas. O Motor é especialmente relevante para digital justamente por isso.'</em>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Não tenho como medir o resultado prometido",abordagens:[
+    {label:"Abordagem 1 — Definir métrica na entrada",texto:"<strong>'A primeira etapa da implementação é definir a métrica que vai medir o R$ 100k de resultado. Você não precisa saber agora — o squad define isso com você no onboarding.'</strong>"}
+  ]},
+  {cat:"experiencia",dif:"media",trigger:"Já tentei implementar processo e a equipe não adotou",abordagens:[
+    {label:"Abordagem 1 — Adoção é responsabilidade do squad",texto:"<em>'O squad da Bilhon entra para fazer a gestão de adoção — não só para criar o processo. Isso é diferente de você mandar a equipe mudar.'</em>"}
+  ]},
+  {cat:"preco",dif:"media",trigger:"Prefiro pagar menos e ter resultado menor garantido",abordagens:[
+    {label:"Abordagem 1 — A cláusula já faz isso",texto:"<strong>'A cláusula já resolve isso. Se o resultado for menor que R$ 100k — você paga R$ 50k. Não tem como pagar mais do que o resultado gerado.'</strong>"}
+  ]},
+  {cat:"autoridade",dif:"media",trigger:"Preciso apresentar para investidores antes",abordagens:[
+    {label:"Abordagem 1 — Motor fortalece apresentação",texto:"<em>'O Motor pode ser o que torna a apresentação mais forte — porque você vai a eles com um sistema de escala instalado, não com uma projeção. Quando é a reunião com os investidores?'</em>"}
+  ]},
+  {cat:"confianca",dif:"baixa",trigger:"Vocês têm CNPJ e contrato formal?",abordagens:[
+    {label:"Abordagem 1 — Transparência total",texto:"<strong>'Sim — CNPJ ativo, contrato com todas as cláusulas e jurídico disponível para revisão. Posso te mandar o contrato agora mesmo.'</strong>"}
+  ]},
+  {cat:"necessidade",dif:"media",trigger:"Meu negócio depende de relacionamentos, não de sistema",abordagens:[
+    {label:"Abordagem 1 — Relacionamento + sistema",texto:"<em>'Relacionamento gera oportunidade — sistema garante que a oportunidade vira resultado. Você provavelmente já perde negócio que gerou por falta de processo. O Motor não substitui o relacionamento — captura o valor dele.'</em>"}
+  ]},
+  {cat:"operacional",dif:"media",trigger:"Trabalhamos com franquias, funciona?",abordagens:[
+    {label:"Abordagem 1 — Motor para franquias",texto:"<strong>'Franquia é um dos casos mais claros para F3 e F5 — escala e continuidade. O Motor instalado na franqueadora se replica para franqueados com muito mais facilidade. Quantas unidades você tem?'</strong>"}
+  ]},
+];
+
+let filtroAtivo = 'todos';
+let totalObjecoes = objecoes.length;
+
+function renderObjecoes(lista) {
+  const container = document.getElementById('listaObjecoes');
+  const nenhumEl = document.getElementById('nenhumResultado');
+  const countEl = document.getElementById('countVisible');
+  container.innerHTML = '';
+  if (lista.length === 0) {
+    nenhumEl.style.display = 'block';
+    countEl.textContent = '0';
+    return;
+  }
+  nenhumEl.style.display = 'none';
+  countEl.textContent = lista.length;
+  lista.forEach((obj, i) => {
+    const catLabels = {preco:'Preço',tempo:'Tempo',autoridade:'Autoridade',confianca:'Confiança',experiencia:'Experiência',necessidade:'Necessidade',operacional:'Operacional'};
+    const abordagensHTML = obj.abordagens.map(a => `<div class="abordagem"><span class="abordagem-label">${a.label}</span><p>${a.texto}</p></div>`).join('');
+    const difClass = {alta:'dif-alta',media:'dif-media',baixa:'dif-baixa'}[obj.dif];
+    const difLabel = {alta:'Alta',media:'Média',baixa:'Baixa'}[obj.dif];
+    const div = document.createElement('div');
+    div.className = 'objecao-card';
+    div.setAttribute('data-cat', obj.cat);
+    div.setAttribute('data-trigger', obj.trigger.toLowerCase());
+    div.innerHTML = `
+      <div class="objecao-header" onclick="toggleCard(this)">
+        <div>
+          <div class="objecao-meta">
+            <span class="categoria-badge">${catLabels[obj.cat]}</span>
+            <span class="dif-badge ${difClass}">Dif. ${difLabel}</span>
+          </div>
+          <div class="objecao-trigger">${obj.trigger}</div>
+        </div>
+        <div class="expand-icon">+</div>
+      </div>
+      <div class="objecao-body">${abordagensHTML}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleCard(header) {
+  const card = header.closest('.objecao-card');
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.objecao-card.open').forEach(c => c.classList.remove('open'));
+  if (!isOpen) card.classList.add('open');
+}
+
+function setFiltro(btn, cat) {
+  filtroAtivo = cat;
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filtrarObjecoes();
+}
+
+function filtrarObjecoes() {
+  const busca = document.getElementById('buscaInput').value.toLowerCase();
+  let lista = objecoes.filter(obj => {
+    const catMatch = filtroAtivo === 'todos' || obj.cat === filtroAtivo;
+    const buscaMatch = busca === '' || obj.trigger.toLowerCase().includes(busca) || obj.abordagens.some(a => a.texto.toLowerCase().includes(busca));
+    return catMatch && buscaMatch;
+  });
+  renderObjecoes(lista);
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderObjecoes(objecoes); });
+</script>
+</body>
+</html>
